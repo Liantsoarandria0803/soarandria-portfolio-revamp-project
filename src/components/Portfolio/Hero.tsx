@@ -11,14 +11,14 @@ const Hero = () => (
   <section id="home" className="relative overflow-hidden border-b border-border pt-32 pb-20 md:pt-40 md:pb-28">
     <div aria-hidden="true" className="hero-grid absolute inset-0 opacity-40" />
     <div className="container relative mx-auto px-4">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.45fr_0.55fr] lg:items-end">
         <div className="min-w-0">
           <p className="mb-5 flex items-center gap-3 text-sm font-medium uppercase tracking-[0.2em] text-primary">
             <span className="h-px w-8 bg-primary" /> AI / Machine Learning
           </p>
-          <h1 className="hero-enter mb-5 max-w-full text-[clamp(1.375rem,7vw,3rem)] font-semibold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-7xl">
+          <h1 className="hero-enter mb-5 max-w-full text-[clamp(1.25rem,7vw,3rem)] font-semibold leading-tight tracking-tight text-foreground sm:text-[clamp(3rem,4.1vw,3.5rem)]">
             <span className="block sm:inline">Liantsoa</span>{' '}
-            <span className="[overflow-wrap:anywhere]">Randrianasimbolarivelo</span>
+            <span className="whitespace-nowrap">Randrianasimbolarivelo</span>
           </h1>
           <p className="hero-enter hero-delay-1 mb-6 text-xl font-medium text-foreground/80 md:text-2xl">
             AI Engineer <span className="text-primary">|</span> Machine Learning &amp; Applied AI
