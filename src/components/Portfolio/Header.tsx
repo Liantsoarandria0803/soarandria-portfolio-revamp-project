@@ -1,159 +1,43 @@
-import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Menu, X, Github, Linkedin, Mail } from 'lucide-react';
-import { useLanguage } from '@/lib/i18n';
+import { useState } from 'react';
+import { Download, Github, Linkedin, Menu, X } from 'lucide-react';
+
+const links = [
+  { href: '#projects', label: 'Projects' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#research', label: 'Research' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
+];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const { language, setLanguage, t } = useLanguage();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { href: '#accueil' },
-    { href: '#apropos' },
-    { href: '#competences' },
-    { href: '#projets' },
-    { href: '#contact' },
-  ];
-  const localizedNavLabels = [t('home'), t('about'), t('skills'), t('projects'), t('contact')];
-
-  const socialLinks = [
-    { href: 'https://github.com/Liantsoarandria0803', icon: Github, label: 'GitHub' },
-    { href: 'https://www.linkedin.com/in/liantsoa-rantoniaina-randrianasimbolarivelo-90789a314', icon: Linkedin, label: 'LinkedIn' },
-    { href: 'mailto:liantsoarandrianasimbolarivelo@gmail.com', icon: Mail, label: 'Email' },
-  ];
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMenuOpen(false);
-    }
-  };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-background/80 backdrop-blur-lg border-b border-border/50'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <div 
-            className="text-2xl font-bold gradient-text-primary cursor-pointer"
-            onClick={() => scrollToSection('#accueil')}
-          >
-            LR
-          </div>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link, index) => (
-              <button
-                key={link.href}
-                onClick={() => scrollToSection(link.href)}
-                className="text-foreground hover:text-primary transition-colors duration-200 relative group"
-              >
-                {localizedNavLabels[index]}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-200 group-hover:w-full"></span>
-              </button>
-            ))}
-          </nav>
-
-          {/* Social Links */}
-          <div className="hidden md:flex items-center space-x-4">
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.href}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors duration-200 p-2 hover:bg-primary/10 rounded-lg"
-                  aria-label={social.label}
-                >
-                  <Icon size={20} />
-                </a>
-              );
-            })}
-          </div>
-
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setLanguage(language === 'fr' ? 'en' : 'fr')}
-            className="hidden md:inline-flex min-w-14"
-            aria-label={language === 'fr' ? 'Switch to English' : 'Passer au français'}
-          >
-            {language === 'fr' ? 'EN' : 'FR'}
-          </Button>
-
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </Button>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-xl">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+        <a className="font-semibold tracking-tight text-foreground" href="#home" aria-label="Liantsoa Randrianasimbolarivelo, home">
+          LR<span className="ml-2 text-xs font-normal tracking-normal text-muted-foreground">/ AI ENGINEER</span>
+        </a>
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
+          {links.map((link) => <a className="nav-link" href={link.href} key={link.href}>{link.label}</a>)}
+        </nav>
+        <div className="hidden items-center gap-3 lg:flex">
+          <a className="icon-link" href="https://github.com/Liantsoarandria0803" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={17} /></a>
+          <a className="icon-link" href="https://www.linkedin.com/in/liantsoa-rantoniaina-randrianasimbolarivelo-90789a314" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a>
+          <a className="button-secondary !px-3 !py-2 text-xs" href="/resume1.pdf" target="_blank" rel="noopener noreferrer">CV <Download aria-hidden="true" size={14} /></a>
         </div>
-
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-lg border-b border-border/50 animate-fade-in-up">
-            <nav className="container mx-auto px-4 py-6 space-y-4">
-              {navLinks.map((link, index) => (
-                <button
-                  key={link.href}
-                  onClick={() => scrollToSection(link.href)}
-                  className="block w-full text-left text-foreground hover:text-primary transition-colors duration-200 py-2"
-                >
-                  {localizedNavLabels[index]}
-                </button>
-              ))}
-              
-              <div className="flex items-center space-x-4 pt-4 border-t border-border/50">
-                {socialLinks.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={social.href}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors duration-200 p-2 hover:bg-primary/10 rounded-lg"
-                      aria-label={social.label}
-                    >
-                      <Icon size={20} />
-                    </a>
-                  );
-                })}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setLanguage(language === 'fr' ? 'en' : 'fr')}
-                >
-                  {language === 'fr' ? 'EN' : 'FR'}
-                </Button>
-              </div>
-            </nav>
-          </div>
-        )}
+        <button className="icon-link lg:hidden" type="button" aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          {isMenuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
       </div>
+      {isMenuOpen && (
+        <nav aria-label="Mobile navigation" className="mobile-menu-enter border-t border-border bg-background px-4 py-3 lg:hidden">
+          {links.map((link) => (
+            <a className="block border-b border-border/70 py-3 text-sm text-foreground/80 last:border-0" href={link.href} key={link.href} onClick={() => setIsMenuOpen(false)}>{link.label}</a>
+          ))}
+          <a className="button-secondary mt-4 w-full" href="/resume1.pdf" target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)}>Download CV <Download aria-hidden="true" size={15} /></a>
+        </nav>
+      )}
     </header>
   );
 };

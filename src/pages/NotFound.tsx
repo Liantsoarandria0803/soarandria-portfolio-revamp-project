@@ -1,30 +1,14 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
-import { useLanguage } from '@/lib/i18n';
+import { Link } from 'react-router-dom';
 
-const NotFound = () => {
-  const location = useLocation();
-  const { language } = useLanguage();
-  const isFrench = language === 'fr';
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">{isFrench ? 'Oups ! Page introuvable' : 'Oops! Page not found'}</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          {isFrench ? 'Retour à l’accueil' : 'Return to Home'}
-        </a>
-      </div>
+const NotFound = () => (
+  <main className="flex min-h-screen items-center justify-center px-4 text-center">
+    <div>
+      <p className="eyebrow">404</p>
+      <h1 className="mb-3 text-3xl font-semibold">Page not found</h1>
+      <p className="mb-6 text-muted-foreground">The page you requested could not be found.</p>
+      <Link className="button-primary" to="/">Return to home</Link>
     </div>
-  );
-};
+  </main>
+);
 
 export default NotFound;

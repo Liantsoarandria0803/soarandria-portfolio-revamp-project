@@ -4,6 +4,7 @@ import About from '@/components/Portfolio/About';
 import Skills from '@/components/Portfolio/Skills';
 import Projects from '@/components/Portfolio/Projects';
 import Research from '@/components/Portfolio/Research';
+import Experience from '@/components/Portfolio/Experience';
 import Contact from '@/components/Portfolio/Contact';
 import Footer from '@/components/Portfolio/Footer';
 
@@ -13,10 +14,11 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
-        <About />
-        <Skills />
         <Projects />
+        <Experience />
+        <About />
         <Research />
+        <Skills />
         <Contact />
       </main>
       <Footer />
